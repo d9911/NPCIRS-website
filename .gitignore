@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+.env
+.env.local
+.DS_Store
+.vercel
+.idea/
+.vscode/
+Icon?

@@ -1,0 +1,147 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.sidebar {
+  @include glass;
+
+  position: sticky;
+  top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: calc(100dvh - 1.5rem);
+  padding: 1rem 0.75rem;
+  border-radius: var(--radius-xl);
+
+  @include below(lg) {
+    position: sticky;
+    z-index: 20;
+    height: auto;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius-lg);
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.25rem 0.5rem;
+  color: inherit;
+  text-decoration: none;
+
+  span {
+    display: grid;
+    line-height: 1.2;
+  }
+
+  strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+  }
+
+  small {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+  }
+}
+
+.toggle {
+  display: none;
+
+  @include below(lg) {
+    display: inline-flex;
+  }
+}
+
+.menu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+
+  nav {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  @include below(lg) {
+    display: none;
+
+    .sidebar[data-open='true'] & {
+      display: flex;
+      max-height: calc(100dvh - 6rem);
+      padding-top: 0.5rem;
+    }
+  }
+}
+
+.group {
+  @include eyebrow;
+
+  margin: 1.1rem 0.75rem 0.4rem;
+  font-size: 0.7rem;
+}
+
+.list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.6rem;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background: var(--glass-bg-hover);
+    color: var(--text-primary);
+  }
+
+  svg {
+    flex: none;
+    opacity: 0.8;
+  }
+}
+
+.active {
+  background: var(--glass-bg-strong);
+  color: var(--text-primary);
+  box-shadow: var(--glass-specular);
+
+  svg {
+    color: var(--brand);
+    opacity: 1;
+  }
+}
+
+.prefs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 0.25rem 0;
+  border-top: 1px solid var(--divider);
+}

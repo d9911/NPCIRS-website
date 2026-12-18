@@ -1,0 +1,94 @@
+@use 'sass:map';
+
+$breakpoints: (
+  sm: 480px,
+  md: 760px,
+  lg: 900px,
+  xl: 1100px,
+);
+
+@mixin below($name) {
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin above($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Frosted panel: neutral white fill, the color comes from the backdrop behind it.
+@mixin glass($blur: var(--glass-blur), $shadow: true) {
+  background: var(--glass-bg);
+  backdrop-filter: $blur;
+  -webkit-backdrop-filter: $blur;
+  border: 1px solid var(--glass-border);
+
+  @if $shadow {
+    box-shadow: var(--glass-specular), var(--glass-shadow);
+  } @else {
+    box-shadow: var(--glass-specular);
+  }
+}
+
+// Light catching the top-left rim of the glass.
+@mixin specular-rim {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.05) 40%, transparent);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@mixin glass-field($height: 2.75rem) {
+  @include glass(blur(14px) saturate(160%), $shadow: false);
+
+  width: 100%;
+  height: $height;
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+
+  &:focus {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    box-shadow:
+      0 0 0 4px rgb(255 255 255 / 0.06),
+      var(--glass-specular);
+  }
+}
+
+@mixin eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+@mixin press {
+  transition: transform 0.18s var(--ease-spring);
+
+  &:active {
+    transform: translateY(1px) scale(0.97);
+  }
+}

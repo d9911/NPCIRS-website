@@ -1,0 +1,22 @@
+@use 'styles/mixins' as *;
+
+.root {
+  position: relative;
+  display: block;
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: 1.1rem;
+  z-index: 1;
+  translate: 0 -50%;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.input {
+  @include glass-field(3rem);
+
+  padding: 0 1.25rem 0 3rem;
+}

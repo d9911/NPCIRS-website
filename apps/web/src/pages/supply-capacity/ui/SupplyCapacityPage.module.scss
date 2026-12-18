@@ -1,0 +1,21 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.header {
+  margin-bottom: 1.5rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap);
+
+  @include below(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pick {
+  margin: 0;
+  color: var(--text-secondary);
+}

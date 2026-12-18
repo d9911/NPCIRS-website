@@ -1,0 +1,134 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.card {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.search {
+  flex: 1 1 16rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.status {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+
+  &[data-tone='error'] {
+    color: var(--danger);
+  }
+
+  &[data-tone='success'] {
+    color: var(--success);
+  }
+}
+
+.scroll {
+  overflow-x: auto;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  min-width: 1400px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+
+  th,
+  td {
+    padding: 0.3rem;
+    border: 1px solid var(--divider);
+    vertical-align: middle;
+  }
+
+  th {
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  input {
+    width: 100%;
+    min-height: 2.2rem;
+    padding: 0 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+
+    &:hover {
+      background: var(--glass-bg);
+    }
+
+    &:focus {
+      border-color: var(--glass-border-hover);
+      background: var(--glass-bg-hover);
+      outline: none;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+  }
+}
+
+.n {
+  width: 3rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.name {
+  min-width: 16rem;
+}
+
+.address {
+  min-width: 14rem;
+}
+
+.inn {
+  width: 8.5rem;
+}
+
+.num input {
+  text-align: right;
+}
+
+.sub {
+  font-size: 0.75rem;
+}
+
+.product,
+.actions {
+  text-align: center;
+}
+
+.empty {
+  margin: 0;
+  color: var(--text-secondary);
+}

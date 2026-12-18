@@ -1,0 +1,67 @@
+:root {
+  --font-display: 'Unbounded Variable', 'Manrope Variable', system-ui, sans-serif;
+  --font-body: 'Manrope Variable', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --gap: clamp(0.75rem, 1.6vw, 1.15rem);
+  --content-width: 1480px;
+  --sidebar-width: 264px;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --bg: #0a0710;
+  --blob-opacity: 0.55;
+  --glass-bg: rgb(255 255 255 / 0.08);
+  --glass-bg-hover: rgb(255 255 255 / 0.12);
+  --glass-bg-strong: rgb(255 255 255 / 0.16);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-border-hover: rgb(255 255 255 / 0.24);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-specular: inset 0 1px 0 rgb(255 255 255 / 0.2);
+  --glass-shadow: 0 16px 48px rgb(0 0 0 / 0.3);
+  --nav-bg: rgb(255 255 255 / 0.07);
+  --menu-bg: rgb(20 26 46 / 0.72);
+  --divider: rgb(255 255 255 / 0.08);
+  --text-primary: rgb(248 250 255 / 0.96);
+  --text-secondary: rgb(226 232 255 / 0.66);
+  --text-muted: rgb(210 220 255 / 0.42);
+  --accent: #f8fafc;
+  --accent-ink: #0b1020;
+  --brand: #fb7185;
+  --danger: #fda4af;
+  --danger-bg: rgb(244 63 94 / 0.14);
+  --success: #6ee7b7;
+  --dirty: #fcd34d;
+
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f6f1f4;
+  --blob-opacity: 0.45;
+  --glass-bg: rgb(255 255 255 / 0.42);
+  --glass-bg-hover: rgb(255 255 255 / 0.55);
+  --glass-bg-strong: rgb(255 255 255 / 0.75);
+  --glass-border: rgb(255 255 255 / 0.65);
+  --glass-border-hover: rgb(255 255 255 / 0.9);
+  --glass-blur: blur(24px) saturate(200%);
+  --glass-specular: inset 0 2px 0 rgb(255 255 255 / 0.8), inset 0 -1px 0 rgb(0 0 0 / 0.04);
+  --glass-shadow: 0 12px 36px rgb(30 40 80 / 0.12);
+  --nav-bg: rgb(255 255 255 / 0.5);
+  --menu-bg: rgb(255 255 255 / 0.8);
+  --divider: rgb(15 23 42 / 0.08);
+  --text-primary: rgb(12 18 38 / 0.92);
+  --text-secondary: rgb(12 18 38 / 0.6);
+  --text-muted: rgb(12 18 38 / 0.42);
+  --accent: #0f172a;
+  --accent-ink: #f8fafc;
+  --brand: #be123c;
+  --danger: #b91c1c;
+  --danger-bg: rgb(220 38 38 / 0.08);
+  --success: #047857;
+  --dirty: #b45309;
+
+  color-scheme: light;
+}

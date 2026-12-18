@@ -1,0 +1,106 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.header {
+  margin-bottom: 1.5rem;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+
+  p {
+    margin: 0.3rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+
+  @include below(lg) {
+    grid-template-columns: 1fr;
+  }
+
+  p {
+    margin: 0 0 1rem;
+    color: var(--text-secondary);
+  }
+}
+
+.planning {
+  grid-row: span 2;
+}
+
+.table {
+  width: 100%;
+  margin-bottom: 1.25rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th,
+  td {
+    padding: 0.55rem 0.4rem;
+    border-bottom: 1px solid var(--divider);
+    text-align: right;
+  }
+
+  th:first-child {
+    text-align: left;
+  }
+
+  thead th {
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+}
+
+.top,
+.tasks,
+.steps {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  a {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  span {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+}
+
+.tasks span[data-ready='true'] {
+  color: var(--success);
+}
+
+.steps {
+  padding-left: 1.2rem;
+  list-style: decimal;
+
+  li {
+    display: list-item;
+    color: var(--text-secondary);
+  }
+}

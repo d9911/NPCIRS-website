@@ -1,0 +1,34 @@
+name: npcirs
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: npcirs
+      POSTGRES_PASSWORD: npcirs
+      POSTGRES_DB: kpis
+    ports: ['5433:5432']
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U npcirs -d kpis']
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ../apps/api
+    environment:
+      PORT: 3010
+      DATABASE_URL: postgres://npcirs:npcirs@db:5432/kpis
+      CORS_ORIGIN: http://localhost:8090
+      SEED_DEMO: 'true'
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ['3010:3010']
+
+  web:
+    build: ../apps/web
+    depends_on: [api]
+    ports: ['8090:8080']
+
+volumes:
+  pgdata:
