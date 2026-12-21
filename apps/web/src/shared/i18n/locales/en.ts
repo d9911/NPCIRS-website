@@ -82,7 +82,7 @@ export const en = {
   'supply.title': 'Supply capacity',
   'supply.subtitle': 'Blood products that organizations under a subject or federal body can supply.',
   'regions.label': 'Subjects and federal bodies',
-  'regions.search': 'Find a subject or federal body',
+  'regions.search': 'Find a region or body',
   'regions.subjects': 'Subjects of the Russian Federation',
   'regions.federal': 'Federal bodies',
   'regions.empty': 'Nothing found',
